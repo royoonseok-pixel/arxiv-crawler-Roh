@@ -77,18 +77,33 @@ class PaperSummary(BaseModel):
     )
 
 
+def _read_streamlit_secret_api_key() -> str:
+    """Streamlit Cloud Secrets에 GEMINI_API_KEY가 있으면 안전하게 읽어옵니다."""
+    try:
+        import streamlit as st
+
+        val = st.secrets.get("GEMINI_API_KEY", "")
+        return str(val).strip() if val else ""
+    except Exception:
+        return ""
+
+
 def load_gemini_api_key(env_file: str | Path = ENV_PATH) -> str:
-    """`.env.local` 또는 환경변수에서 GEMINI_API_KEY를 읽어 반환합니다."""
+    """`.env.local`, 환경변수, 또는 Streamlit Secrets에서 GEMINI_API_KEY를 읽어 반환합니다."""
     env_path = Path(env_file)
     if env_path.exists():
         load_dotenv(dotenv_path=env_path, override=False)
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key or api_key in {"your_api_key_here", "YOUR_GEMINI_API_KEY"}:
+        api_key = _read_streamlit_secret_api_key()
+
+    if not api_key or api_key in {"your_api_key_here", "YOUR_GEMINI_API_KEY"}:
         raise ValueError(
-            f"GEMINI_API_KEY가 설정되지 않았습니다. "
-            f"'{env_path}' 파일에 유효한 Gemini API 키를 입력해 주세요.\n"
-            f"발급: https://aistudio.google.com/apikey"
+            "GEMINI_API_KEY가 설정되지 않았습니다. "
+            f"로컬에서는 '{env_path}', Streamlit Cloud에서는 App Settings > Secrets에 "
+            "GEMINI_API_KEY를 입력해 주세요.\n"
+            "발급: https://aistudio.google.com/apikey"
         )
     return api_key
 

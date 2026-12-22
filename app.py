@@ -53,34 +53,67 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Apple-inspired Design System CSS
+# Apple Liquid Glass Design System CSS (iOS 26 / macOS Tahoe inspired)
 # ---------------------------------------------------------------------------
 APPLE_CSS = """
 <style>
 :root {
-    --apple-bg: #F5F5F7;
-    --apple-surface: #FFFFFF;
-    --apple-sidebar: #FBFBFD;
-    --apple-text: #1D1D1F;
-    --apple-subtext: #6E6E73;
-    --apple-tertiary: #86868B;
-    --apple-blue: #0071E3;
-    --apple-blue-hover: #0077ED;
-    --apple-green: #248A3D;
-    --apple-border: rgba(0, 0, 0, 0.07);
-    --apple-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
-    --apple-shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.07);
+    --lg-text: #1D1D1F;
+    --lg-subtext: #515156;
+    --lg-tertiary: #6E6E73;
+    --lg-blue: #0071E3;
+    --lg-blue-bright: #0A84FF;
+    --lg-green: #248A3D;
+    --lg-glass-bg: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.48) 100%
+    );
+    --lg-glass-bg-strong: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(255, 255, 255, 0.58) 100%
+    );
+    --lg-border: rgba(255, 255, 255, 0.78);
+    --lg-outer-hairline: rgba(15, 23, 42, 0.06);
+    --lg-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+        inset 1px 0 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.05),
+        0 10px 30px rgba(15, 23, 42, 0.07),
+        0 2px 6px rgba(15, 23, 42, 0.03);
+    --lg-shadow-hover:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+        inset 1px 0 1px rgba(255, 255, 255, 0.70),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.05),
+        0 18px 42px rgba(0, 113, 227, 0.11),
+        0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
 html, body, [class*="css"] {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         "Apple SD Gothic Neo", "Pretendard", "Helvetica Neue", sans-serif !important;
-    color: var(--apple-text);
+    color: var(--lg-text);
     -webkit-font-smoothing: antialiased;
 }
 
+/* Luminous Apple Ambient Mesh Wallpaper for Glass Refraction */
 .stApp {
-    background-color: var(--apple-bg);
+    background:
+        radial-gradient(62% 52% at 12% 8%, rgba(10, 132, 255, 0.18) 0%, rgba(10, 132, 255, 0) 68%),
+        radial-gradient(50% 48% at 88% 12%, rgba(90, 200, 250, 0.22) 0%, rgba(90, 200, 250, 0) 66%),
+        radial-gradient(52% 46% at 80% 82%, rgba(175, 130, 255, 0.16) 0%, rgba(175, 130, 255, 0) 68%),
+        radial-gradient(48% 45% at 16% 86%, rgba(52, 199, 89, 0.13) 0%, rgba(52, 199, 89, 0) 68%),
+        linear-gradient(180deg, #EAF0F9 0%, #F2F5FA 48%, #EEF2F8 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Translucent Liquid Glass Header Bar */
+header[data-testid="stHeader"] {
+    background: rgba(242, 246, 252, 0.42) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 /* Hide default Streamlit colored top line & footer */
@@ -98,10 +131,17 @@ footer {
     max-width: 1180px !important;
 }
 
-/* Sidebar styling */
+/* Liquid Glass Sidebar */
 section[data-testid="stSidebar"] {
-    background-color: var(--apple-sidebar) !important;
-    border-right: 1px solid var(--apple-border);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(248, 251, 255, 0.46) 100%
+    ) !important;
+    backdrop-filter: blur(32px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.72) !important;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
 }
 section[data-testid="stSidebar"] .block-container {
     padding-top: 1.6rem !important;
@@ -112,27 +152,75 @@ section[data-testid="stSidebar"] .block-container {
     margin-bottom: 1.6rem;
 }
 .apple-eyebrow {
-    font-size: 0.78rem;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 980px;
+    font-size: 0.74rem;
+    font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--apple-blue);
-    margin-bottom: 0.3rem;
+    color: var(--lg-blue);
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(0, 113, 227, 0.08);
+    margin-bottom: 0.65rem;
 }
 .apple-title {
-    font-size: 2.25rem;
+    font-size: 2.35rem;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.032em;
     line-height: 1.15;
-    color: var(--apple-text);
+    color: var(--lg-text);
     margin: 0 0 0.45rem 0;
 }
 .apple-subtitle {
     font-size: 1.02rem;
     font-weight: 400;
-    color: var(--apple-subtext);
-    line-height: 1.5;
+    color: var(--lg-subtext);
+    line-height: 1.55;
     margin: 0;
+}
+
+/* Shared Specular Sheen Layer */
+.kpi-card,
+.paper-card,
+.apple-panel,
+.sidebar-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--lg-glass-bg);
+    backdrop-filter: blur(26px) saturate(195%);
+    -webkit-backdrop-filter: blur(26px) saturate(195%);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-shadow);
+}
+.kpi-card::before,
+.paper-card::before,
+.apple-panel::before,
+.sidebar-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.14) 28%,
+        rgba(255, 255, 255, 0.0) 58%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+.kpi-card > *,
+.paper-card > *,
+.apple-panel > *,
+.sidebar-card > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* KPI Metric Cards */
@@ -148,108 +236,162 @@ section[data-testid="stSidebar"] .block-container {
     }
 }
 .kpi-card {
-    background: var(--apple-surface);
-    border: 1px solid var(--apple-border);
-    border-radius: 18px;
-    padding: 18px 20px;
-    box-shadow: var(--apple-shadow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 22px;
+    padding: 19px 21px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 .kpi-card:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--apple-shadow-hover);
+    transform: translateY(-2px) scale(1.008);
+    box-shadow: var(--lg-shadow-hover);
 }
 .kpi-label {
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--apple-subtext);
+    color: var(--lg-subtext);
     margin-bottom: 6px;
 }
 .kpi-value {
-    font-size: 1.65rem;
+    font-size: 1.68rem;
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--apple-text);
+    color: var(--lg-text);
     line-height: 1.2;
 }
 .kpi-caption {
     font-size: 0.76rem;
-    color: var(--apple-tertiary);
+    color: var(--lg-tertiary);
     margin-top: 6px;
 }
 
-/* Apple Segmented Tabs */
+/* Liquid Glass Floating Pill Tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 6px;
-    background: rgba(118, 118, 128, 0.12);
-    padding: 4px;
-    border-radius: 14px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(255, 255, 255, 0.34) 100%
+    );
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    padding: 5px;
+    border-radius: 980px;
     width: fit-content;
-    border: none !important;
-    margin-bottom: 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.76) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 8px 24px rgba(15, 23, 42, 0.06);
+    margin-bottom: 1.5rem;
 }
 .stTabs [data-baseweb="tab"] {
-    border-radius: 10px !important;
-    padding: 8px 18px !important;
+    border-radius: 980px !important;
+    padding: 8px 20px !important;
     font-size: 0.9rem !important;
     font-weight: 600 !important;
-    color: var(--apple-subtext) !important;
+    color: var(--lg-subtext) !important;
     background: transparent !important;
     border: none !important;
     height: auto !important;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--lg-text) !important;
+    background: rgba(255, 255, 255, 0.32) !important;
 }
 .stTabs [aria-selected="true"] {
-    background: #FFFFFF !important;
-    color: var(--apple-text) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 255, 255, 0.78) 100%
+    ) !important;
+    color: var(--lg-text) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 4px 14px rgba(15, 23, 42, 0.09) !important;
 }
 .stTabs [data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-border"] {
     display: none !important;
 }
 
-/* Buttons — Apple Pill Style */
+/* Liquid Glass Pill Buttons */
 .stButton > button, .stDownloadButton > button {
     border-radius: 980px !important;
     font-weight: 600 !important;
     font-size: 0.88rem !important;
-    padding: 0.45rem 1.2rem !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    background-color: #FFFFFF !important;
-    color: var(--apple-text) !important;
-    transition: all 0.18s ease !important;
+    padding: 0.48rem 1.25rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.82) !important;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.54) 100%
+    ) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    color: var(--lg-text) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .stButton > button:hover, .stDownloadButton > button:hover {
-    border-color: rgba(0, 0, 0, 0.18) !important;
-    background-color: #FAFAFC !important;
+    transform: translateY(-1px);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.70) 100%
+    ) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 8px 20px rgba(15, 23, 42, 0.09) !important;
 }
 .stButton > button[kind="primary"] {
-    background-color: var(--apple-blue) !important;
+    background: linear-gradient(
+        180deg,
+        rgba(28, 138, 255, 0.90) 0%,
+        rgba(0, 113, 227, 0.96) 100%
+    ) !important;
     color: #FFFFFF !important;
-    border: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.52),
+        0 6px 20px rgba(0, 113, 227, 0.30) !important;
 }
 .stButton > button[kind="primary"]:hover {
-    background-color: var(--apple-blue-hover) !important;
-    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.28) !important;
+    transform: translateY(-1px);
+    background: linear-gradient(
+        180deg,
+        rgba(42, 148, 255, 0.94) 0%,
+        rgba(0, 119, 237, 0.98) 100%
+    ) !important;
+    box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.62),
+        0 10px 26px rgba(0, 113, 227, 0.38) !important;
 }
 
-/* Inputs & Selects */
+/* Liquid Glass Inputs & Selects */
 div[data-baseweb="input"] > div,
 div[data-baseweb="select"] > div,
 textarea {
-    border-radius: 12px !important;
-    background-color: #FFFFFF !important;
-    border-color: rgba(0, 0, 0, 0.1) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.62) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.80) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 2px 10px rgba(15, 23, 42, 0.04) !important;
 }
 
-/* Apple Editorial Paper Card */
+/* Liquid Glass Editorial Paper Card */
 .paper-card {
-    background: var(--apple-surface);
-    border: 1px solid var(--apple-border);
-    border-radius: 20px;
-    padding: 22px 24px 18px 24px;
-    box-shadow: var(--apple-shadow);
+    border-radius: 24px;
+    padding: 23px 26px 19px 26px;
     margin-bottom: 10px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.paper-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lg-shadow-hover);
 }
 .paper-meta-row {
     display: flex;
@@ -261,60 +403,64 @@ textarea {
 .pill {
     display: inline-flex;
     align-items: center;
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 980px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     letter-spacing: -0.01em;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 .pill-ai {
-    background: #E8F3FF;
-    color: #0066CC;
+    background: rgba(0, 113, 227, 0.13);
+    color: #005BB8;
 }
 .pill-vet {
-    background: #EAF9EE;
-    color: #1B8A3A;
+    background: rgba(52, 199, 89, 0.15);
+    color: #167A32;
 }
 .pill-other {
-    background: #F2F2F7;
-    color: #48484A;
+    background: rgba(142, 142, 147, 0.14);
+    color: #3A3A3C;
 }
 .pill-done {
-    background: #F2F2F7;
+    background: rgba(255, 255, 255, 0.68);
     color: #1D1D1F;
 }
 .pill-pending {
-    background: #FFF4E5;
-    color: #B25000;
+    background: rgba(255, 149, 0, 0.16);
+    color: #A84B00;
 }
 .meta-text {
     font-size: 0.78rem;
-    color: var(--apple-tertiary);
+    color: var(--lg-tertiary);
     font-weight: 500;
 }
 .paper-headline {
-    font-size: 1.22rem;
+    font-size: 1.24rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--apple-text);
+    letter-spacing: -0.022em;
+    color: var(--lg-text);
     line-height: 1.35;
     margin: 0 0 6px 0;
 }
 .paper-orig-title {
     font-size: 0.92rem;
     font-weight: 500;
-    color: var(--apple-subtext);
+    color: var(--lg-subtext);
     line-height: 1.45;
     margin: 0 0 12px 0;
 }
 .paper-preview {
     font-size: 0.92rem;
-    color: #3A3A3C;
-    line-height: 1.65;
+    color: #2C2C2E;
+    line-height: 1.66;
     margin: 0;
 }
 
-/* Summary Breakdown Boxes */
+/* Liquid Glass Summary Callout Boxes */
 .summary-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -323,21 +469,26 @@ textarea {
     margin-bottom: 14px;
 }
 .summary-box {
-    border-radius: 14px;
-    padding: 15px 18px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 16px 19px;
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.88),
+        0 4px 16px rgba(15, 23, 42, 0.04);
 }
 .summary-box-easy {
-    background: #F4F8FF;
+    background: rgba(226, 240, 255, 0.56);
 }
 .summary-box-world {
-    background: #F3FBF5;
+    background: rgba(226, 248, 233, 0.56);
 }
 .summary-box-limit {
-    background: #FFFBF2;
+    background: rgba(255, 245, 224, 0.62);
 }
 .summary-box-abstract {
-    background: #F8F8FA;
+    background: rgba(255, 255, 255, 0.52);
 }
 .summary-box-title {
     font-size: 0.78rem;
@@ -345,10 +496,10 @@ textarea {
     letter-spacing: 0.02em;
     margin-bottom: 6px;
 }
-.title-easy { color: #0066CC; }
-.title-world { color: #1B8A3A; }
-.title-limit { color: #B25000; }
-.title-abstract { color: #6E6E73; }
+.title-easy { color: #005BB8; }
+.title-world { color: #167A32; }
+.title-limit { color: #A84B00; }
+.title-abstract { color: #515156; }
 .summary-box-body {
     font-size: 0.93rem;
     line-height: 1.68;
@@ -356,40 +507,57 @@ textarea {
     white-space: pre-line;
 }
 
-/* Surface panel container */
+/* Liquid Glass Surface Panel */
 .apple-panel {
-    background: var(--apple-surface);
-    border: 1px solid var(--apple-border);
-    border-radius: 20px;
-    padding: 22px 24px;
-    box-shadow: var(--apple-shadow);
+    border-radius: 24px;
+    padding: 22px 26px;
     margin-bottom: 16px;
 }
 .section-heading {
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--apple-text);
+    color: var(--lg-text);
     margin: 0 0 4px 0;
 }
 .section-desc {
     font-size: 0.88rem;
-    color: var(--apple-subtext);
-    margin: 0 0 14px 0;
+    color: var(--lg-subtext);
+    margin: 0;
 }
 
-/* Expander styling */
+/* Liquid Glass Expander */
 div[data-testid="stExpander"] {
-    background: #FFFFFF;
-    border: 1px solid var(--apple-border) !important;
-    border-radius: 16px !important;
-    box-shadow: none !important;
-    margin-bottom: 16px;
+    background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.64) 0%,
+        rgba(255, 255, 255, 0.42) 100%
+    ) !important;
+    backdrop-filter: blur(22px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.76) !important;
+    border-radius: 18px !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.88),
+        0 6px 20px rgba(15, 23, 42, 0.04) !important;
+    margin-bottom: 18px;
 }
 div[data-testid="stExpander"] summary {
     font-weight: 600 !important;
     font-size: 0.88rem !important;
-    color: var(--apple-blue) !important;
+    color: var(--lg-blue) !important;
+}
+
+/* Liquid Glass Charts & DataFrames */
+div[data-testid="stVegaLiteChart"],
+div[data-testid="stDataFrame"] {
+    background: var(--lg-glass-bg) !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    border: 1px solid var(--lg-border) !important;
+    border-radius: 20px !important;
+    padding: 14px 16px !important;
+    box-shadow: var(--lg-shadow) !important;
 }
 
 /* Link pills */
@@ -403,45 +571,48 @@ div[data-testid="stExpander"] summary {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 6px 14px;
+    padding: 7px 15px;
     border-radius: 980px;
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none !important;
-    background: #F2F2F7;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(15, 23, 42, 0.05);
     color: #1D1D1F !important;
-    transition: background 0.15s ease;
+    transition: all 0.18s ease;
 }
 .apple-link-btn:hover {
-    background: #E5E5EA;
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.90);
 }
 .apple-link-btn-primary {
-    background: #E8F3FF;
-    color: #0066CC !important;
+    background: rgba(0, 113, 227, 0.14);
+    border-color: rgba(0, 113, 227, 0.22);
+    color: #005BB8 !important;
 }
 .apple-link-btn-primary:hover {
-    background: #D7EAFF;
+    background: rgba(0, 113, 227, 0.22);
 }
 
-/* Sidebar status card */
+/* Sidebar Liquid Glass Card */
 .sidebar-card {
-    background: #FFFFFF;
-    border: 1px solid var(--apple-border);
-    border-radius: 16px;
-    padding: 14px 16px;
+    border-radius: 18px;
+    padding: 15px 17px;
     margin-bottom: 12px;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
 }
 .sidebar-brand {
-    font-size: 1.25rem;
+    font-size: 1.32rem;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: var(--apple-text);
+    color: var(--lg-text);
     margin-bottom: 2px;
 }
 .sidebar-sub {
     font-size: 0.8rem;
-    color: var(--apple-subtext);
+    color: var(--lg-subtext);
     margin-bottom: 14px;
 }
 .status-dot {
@@ -451,8 +622,14 @@ div[data-testid="stExpander"] summary {
     border-radius: 50%;
     margin-right: 6px;
 }
-.dot-green { background: #34C759; }
-.dot-orange { background: #FF9500; }
+.dot-green {
+    background: #34C759;
+    box-shadow: 0 0 8px rgba(52, 199, 89, 0.55);
+}
+.dot-orange {
+    background: #FF9500;
+    box-shadow: 0 0 8px rgba(255, 149, 0, 0.55);
+}
 </style>
 """
 st.markdown(APPLE_CSS, unsafe_allow_html=True)
@@ -464,12 +641,25 @@ st.markdown(APPLE_CSS, unsafe_allow_html=True)
 ALL_COLUMNS = [*PAPER_COLUMNS, *SUMMARY_COLUMNS]
 
 
-def has_gemini_api_key() -> bool:
-    """`.env.local` 또는 환경변수에 유효한 GEMINI_API_KEY가 있는지 확인합니다(값은 노출하지 않음)."""
+def get_gemini_key_source() -> str | None:
+    """유효한 GEMINI_API_KEY가 설정된 출처를 반환합니다(키 값은 노출하지 않음)."""
     if ENV_PATH.exists():
         load_dotenv(dotenv_path=ENV_PATH, override=False)
     key = os.getenv("GEMINI_API_KEY", "").strip()
-    return bool(key and key not in {"your_api_key_here", "YOUR_GEMINI_API_KEY"})
+    if key and key not in {"your_api_key_here", "YOUR_GEMINI_API_KEY"}:
+        return ".env.local / 환경변수"
+    try:
+        secret_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+        if secret_key and secret_key not in {"your_api_key_here", "YOUR_GEMINI_API_KEY"}:
+            return "Streamlit Secrets"
+    except Exception:
+        pass
+    return None
+
+
+def has_gemini_api_key() -> bool:
+    """`.env.local`, 환경변수 또는 Streamlit Secrets에 유효한 GEMINI_API_KEY가 있는지 확인합니다."""
+    return get_gemini_key_source() is not None
 
 
 def load_combined_papers() -> pd.DataFrame:
@@ -622,8 +812,13 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
+    key_source = get_gemini_key_source()
     api_dot = "dot-green" if api_ready else "dot-orange"
-    api_status = "연결됨 (.env.local)" if api_ready else "미설정 (.env.local 확인)"
+    api_status = (
+        f"연결됨 ({key_source})"
+        if key_source
+        else "미설정 (Secrets / .env.local 확인)"
+    )
     st.markdown(
         f"""
         <div class="sidebar-card">
@@ -681,7 +876,7 @@ with st.sidebar:
 st.markdown(
     """
     <div class="apple-hero">
-        <div class="apple-eyebrow">Research Intelligence</div>
+        <div class="apple-eyebrow">Research Intelligence · Liquid Glass</div>
         <h1 class="apple-title">논문 요약 대시보드</h1>
         <p class="apple-subtitle">
             최신 AI · 수의학 arXiv 논문을 안전하게 수집하고, 누구나 이해할 수 있는 쉬운 한국어 요약으로 한눈에 살펴보세요.
@@ -1539,12 +1734,13 @@ with tab_insights:
                         tooltip=["키워드", "등장 횟수"],
                     )
                     .properties(height=380)
-                    .configure_view(strokeWidth=0)
+                    .configure(background="transparent")
+                    .configure_view(strokeWidth=0, fill="transparent")
                     .configure_axis(
-                        gridColor="#ECECF0",
-                        domainColor="#E5E5EA",
+                        gridColor="rgba(15, 23, 42, 0.07)",
+                        domainColor="rgba(15, 23, 42, 0.12)",
                         labelColor="#3A3A3C",
-                        titleColor="#6E6E73",
+                        titleColor="#515156",
                     )
                 )
                 st.altair_chart(kw_chart, width="stretch")
@@ -1578,12 +1774,13 @@ with tab_insights:
                         tooltip=[alt.Tooltip("count()", title="논문 수"), "분야"],
                     )
                     .properties(height=380)
-                    .configure_view(strokeWidth=0)
+                    .configure(background="transparent")
+                    .configure_view(strokeWidth=0, fill="transparent")
                     .configure_axis(
-                        gridColor="#ECECF0",
-                        domainColor="#E5E5EA",
+                        gridColor="rgba(15, 23, 42, 0.07)",
+                        domainColor="rgba(15, 23, 42, 0.12)",
                         labelColor="#3A3A3C",
-                        titleColor="#6E6E73",
+                        titleColor="#515156",
                     )
                 )
                 st.altair_chart(author_chart, width="stretch")
